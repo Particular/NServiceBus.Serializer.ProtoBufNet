@@ -1,4 +1,5 @@
-﻿using NServiceBus.Serialization;
+using System.IO;
+using NServiceBus.Serialization;
 using ProtoBuf.Meta;
 
 class MessageSerializer :
@@ -38,9 +39,10 @@ class MessageSerializer :
         runtimeTypeModel.Serialize(stream, message);
     }
 
-    public object[] Deserialize(Stream stream, IList<Type> messageTypes)
+    public object[] Deserialize(ReadOnlyMemory<byte> body, IList<Type> messageTypes)
     {
         var messageType = messageTypes.First();
+        using var stream = new MemoryStream(body.ToArray(), writable: false);
         var message = runtimeTypeModel.Deserialize(stream, null, messageType);
         return new[] { message };
     }

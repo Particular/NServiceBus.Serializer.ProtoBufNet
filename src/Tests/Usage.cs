@@ -1,19 +1,18 @@
-﻿using NServiceBus;
+using NServiceBus;
 using NServiceBus.ProtoBuf;
 using ProtoBuf.Meta;
 
 class Usage
 {
-    Usage(EndpointConfiguration configuration)
-    {
-        #region ProtoBufSerialization
+    Usage(EndpointConfiguration configuration) =>
+    #region ProtoBufSerialization
 
         configuration.UseSerialization<ProtoBufSerializer>();
+    #endregion
 
-        #endregion
-    }
 
-    void CustomSettings(EndpointConfiguration configuration)
+
+    static void CustomSettings(EndpointConfiguration configuration)
     {
         #region ProtoBufCustomSettings
 
@@ -25,7 +24,7 @@ class Usage
         #endregion
     }
 
-    void ContentTypeKey(EndpointConfiguration configuration)
+    static void ContentTypeKey(EndpointConfiguration configuration)
     {
         #region ProtoBufContentTypeKey
 

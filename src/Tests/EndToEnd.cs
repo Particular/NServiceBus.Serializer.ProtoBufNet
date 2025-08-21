@@ -1,4 +1,3 @@
-﻿using NServiceBus;
 using NServiceBus.ProtoBuf;
 using ProtoBuf;
 

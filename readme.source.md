@@ -40,7 +40,7 @@ https://nuget.org/packages/NServiceBus.ProtoBuf/
 
 ## Usage
 
-snippet: ProtobufSerialization
+snippet: ProtoBufSerialization
 
 This serializer does not support [messages defined as interfaces](https://docs.particular.net/nservicebus/messaging/messages-as-interfaces). If an explicit interface is sent, an exception will be thrown with the following message:
 
