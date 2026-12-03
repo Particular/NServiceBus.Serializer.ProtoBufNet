@@ -5,7 +5,7 @@
     <OutputType>Exe</OutputType>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="NServiceBus" Version="9.2.7" />
+    <PackageReference Include="NServiceBus" Version="10.2.10" />
     <PackageReference Include="protobuf-net" Version="3.2.56" />
     <ProjectReference Include="..\NServiceBus.ProtoBuf\NServiceBus.ProtoBuf.csproj" />
     <PackageReference Include="ProjectDefaults" Version="1.0.157" PrivateAssets="all" />
