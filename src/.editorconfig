@@ -1,371 +1,380 @@
-root = true
+# TODO: Uncomment when analyzer line ending problem is fixed
+#root = true
 
 [*]
+max_line_length = 500
+
+[*.{csproj,props,targets,xml}]
 indent_style = space
+indent_size = 2
+xml_space_inside_empty_tag = true
 
 [*.cs]
+
+dotnet_analyzer_diagnostic.severity = default
+
+#### Core EditorConfig Options ####
+
+# Indentation and spacing
+indent_style = space
 indent_size = 4
-charset = utf-8
 
-# Redundant accessor body
-resharper_redundant_accessor_body_highlighting = error
+# New line preferences
+# TODO: Uncomment when analyzer line ending problem is fixed
+#end_of_line = unset
+insert_final_newline = false
 
-# Replace with field keyword
-resharper_replace_with_field_keyword_highlighting = error
 
-# Replace with single call to Single(..)
-resharper_replace_with_single_call_to_single_highlighting = error
+#### Code quality analysis
 
-# Replace with single call to SingleOrDefault(..)
-resharper_replace_with_single_call_to_single_or_default_highlighting = error
+dotnet_diagnostic.CA1068.severity = error
+dotnet_diagnostic.CA1710.severity = error
+dotnet_diagnostic.CA1711.severity = error
+dotnet_diagnostic.CA2007.severity = error
+dotnet_diagnostic.CA2016.severity = error
 
-# Replace with single call to LastOrDefault(..)
-resharper_replace_with_single_call_to_last_or_default_highlighting = error
 
-# Replace with single call to Last(..)
-resharper_replace_with_single_call_to_last_highlighting = error
+#### .NET Coding Conventions ####
 
-# Replace with single call to First(..)
-resharper_replace_with_single_call_to_first_highlighting = error
-
-# Replace with single call to FirstOrDefault(..)
-resharper_replace_with_single_call_to_first_or_default_highlighting = error
-
-# Replace with single call to Any(..)
-resharper_replace_with_single_call_to_any_highlighting = error
-
-# Replace with single call to Count(..)
-resharper_replace_with_single_call_to_count_highlighting = error
-
-# Declare types in namespaces
-dotnet_diagnostic.CA1050.severity = none
-
-# Use Literals Where Appropriate
-dotnet_diagnostic.CA1802.severity = error
-
-# Template should be a static expression
-dotnet_diagnostic.CA2254.severity = error
-
-# Potentially misleading parameter name in lambda or local function
-resharper_all_underscore_local_parameter_name_highlighting = none
-
-# Redundant explicit collection creation in argument of 'params' parameter
-resharper_redundant_explicit_params_array_creation_highlighting = error
-
-# Do not initialize unnecessarily
-dotnet_diagnostic.CA1805.severity = error
-
-# Avoid unsealed attributes
-dotnet_diagnostic.CA1813.severity = error
-
-# Test for empty strings using string length
-dotnet_diagnostic.CA1820.severity = none
-
-# Remove empty finalizers
-dotnet_diagnostic.CA1821.severity = error
-
-# Mark members as static
-dotnet_diagnostic.CA1822.severity = error
-
-# Avoid unused private fields
-dotnet_diagnostic.CA1823.severity = error
-
-# Avoid zero-length array allocations
-dotnet_diagnostic.CA1825.severity = error
-
-# Use property instead of Linq Enumerable method
-dotnet_diagnostic.CA1826.severity = error
-
-# Do not use Count()/LongCount() when Any() can be used
-dotnet_diagnostic.CA1827.severity = error
-dotnet_diagnostic.CA1828.severity = error
-
-# Use Length/Count property instead of Enumerable.Count method
-dotnet_diagnostic.CA1829.severity = error
-
-# Prefer strongly-typed Append and Insert method overloads on StringBuilder
-dotnet_diagnostic.CA1830.severity = error
-
-# Use AsSpan instead of Range-based indexers for string when appropriate
-dotnet_diagnostic.CA1831.severity = error
-
-# Use AsSpan instead of Range-based indexers for string when appropriate
-dotnet_diagnostic.CA1831.severity = error
-dotnet_diagnostic.CA1832.severity = error
-dotnet_diagnostic.CA1833.severity = error
-
-# Use StringBuilder.Append(char) for single character strings
-dotnet_diagnostic.CA1834.severity = error
-
-# Prefer IsEmpty over Count when available
-dotnet_diagnostic.CA1836.severity = error
-
-# Prefer IsEmpty over Count when available
-dotnet_diagnostic.CA1836.severity = error
-
-# Use Environment.ProcessId instead of Process.GetCurrentProcess().Id
-dotnet_diagnostic.CA1837.severity = error
-
-# Use Environment.ProcessPath instead of Process.GetCurrentProcess().MainModule.FileName
-dotnet_diagnostic.CA1839.severity = error
-
-# Use Environment.CurrentManagedThreadId instead of Thread.CurrentThread.ManagedThreadId
-dotnet_diagnostic.CA1840.severity = error
-
-# Prefer Dictionary Contains methods
-dotnet_diagnostic.CA1841.severity = error
-
-# Do not use WhenAll with a single task
-dotnet_diagnostic.CA1842.severity = error
-
-# Do not use WhenAll/WaitAll with a single task
-dotnet_diagnostic.CA1842.severity = error
-dotnet_diagnostic.CA1843.severity = error
-
-# Use span-based 'string.Concat'
-dotnet_diagnostic.CA1845.severity = error
-
-# Prefer AsSpan over Substring
-dotnet_diagnostic.CA1846.severity = error
-
-# Use string.Contains(char) instead of string.Contains(string) with single characters
-dotnet_diagnostic.CA1847.severity = error
-
-# Prefer static HashData method over ComputeHash
-dotnet_diagnostic.CA1850.severity = error
-
-# Possible multiple enumerations of IEnumerable collection
-dotnet_diagnostic.CA1851.severity = error
-
-# Unnecessary call to Dictionary.ContainsKey(key)
-dotnet_diagnostic.CA1853.severity = error
-
-# Prefer the IDictionary.TryGetValue(TKey, out TValue) method
-dotnet_diagnostic.CA1854.severity = error
-
-# Use Span<T>.Clear() instead of Span<T>.Fill()
-dotnet_diagnostic.CA1855.severity = error
-
-# Incorrect usage of ConstantExpected attribute
-dotnet_diagnostic.CA1856.severity = error
-
-# The parameter expects a constant for optimal performance
-dotnet_diagnostic.CA1857.severity = error
-
-# Use StartsWith instead of IndexOf
-dotnet_diagnostic.CA1858.severity = error
-
-# Avoid using Enumerable.Any() extension method
-dotnet_diagnostic.CA1860.severity = error
-
-# Avoid constant arrays as arguments
-dotnet_diagnostic.CA1861.severity = error
-
-# Use the StringComparison method overloads to perform case-insensitive string comparisons
-dotnet_diagnostic.CA1862.severity = error
-
-# Prefer the IDictionary.TryAdd(TKey, TValue) method
-dotnet_diagnostic.CA1864.severity = error
-
-# Use string.Method(char) instead of string.Method(string) for string with single char
-dotnet_diagnostic.CA1865.severity = error
-dotnet_diagnostic.CA1866.severity = error
-dotnet_diagnostic.CA1867.severity = error
-
-# Unnecessary call to 'Contains' for sets
-dotnet_diagnostic.CA1868.severity = error
-
-# Cache and reuse 'JsonSerializerOptions' instances
-dotnet_diagnostic.CA1869.severity = error
-
-# Use a cached 'SearchValues' instance
-dotnet_diagnostic.CA1870.severity = error
-
-# Microsoft .NET properties
-trim_trailing_whitespace = true
-csharp_preferred_modifier_order = public, private, protected, internal, new, static, abstract, virtual, sealed, readonly, override, extern, unsafe, volatile, async:suggestion
-resharper_namespace_body = file_scoped
-dotnet_naming_rule.private_constants_rule.severity = warning
-dotnet_naming_rule.private_constants_rule.style = lower_camel_case_style
-dotnet_naming_rule.private_constants_rule.symbols = private_constants_symbols
-dotnet_naming_rule.private_instance_fields_rule.severity = warning
-dotnet_naming_rule.private_instance_fields_rule.style = lower_camel_case_style
-dotnet_naming_rule.private_instance_fields_rule.symbols = private_instance_fields_symbols
-dotnet_naming_rule.private_static_fields_rule.severity = warning
-dotnet_naming_rule.private_static_fields_rule.style = lower_camel_case_style
-dotnet_naming_rule.private_static_fields_rule.symbols = private_static_fields_symbols
-dotnet_naming_rule.private_static_readonly_rule.severity = warning
-dotnet_naming_rule.private_static_readonly_rule.style = lower_camel_case_style
-dotnet_naming_rule.private_static_readonly_rule.symbols = private_static_readonly_symbols
-dotnet_naming_style.lower_camel_case_style.capitalization = camel_case
-dotnet_naming_style.upper_camel_case_style.capitalization = pascal_case
-dotnet_naming_symbols.private_constants_symbols.applicable_accessibilities = private
-dotnet_naming_symbols.private_constants_symbols.applicable_kinds = field
-dotnet_naming_symbols.private_constants_symbols.required_modifiers = const
-dotnet_naming_symbols.private_instance_fields_symbols.applicable_accessibilities = private
-dotnet_naming_symbols.private_instance_fields_symbols.applicable_kinds = field
-dotnet_naming_symbols.private_static_fields_symbols.applicable_accessibilities = private
-dotnet_naming_symbols.private_static_fields_symbols.applicable_kinds = field
-dotnet_naming_symbols.private_static_fields_symbols.required_modifiers = static
-dotnet_naming_symbols.private_static_readonly_symbols.applicable_accessibilities = private
-dotnet_naming_symbols.private_static_readonly_symbols.applicable_kinds = field
-dotnet_naming_symbols.private_static_readonly_symbols.required_modifiers = static, readonly
-dotnet_style_parentheses_in_arithmetic_binary_operators = never_if_unnecessary:none
-dotnet_style_parentheses_in_other_binary_operators = always_for_clarity:none
-dotnet_style_parentheses_in_relational_binary_operators = never_if_unnecessary:none
-
-# ReSharper properties
-resharper_object_creation_when_type_not_evident = target_typed
-
-# ReSharper inspection severities
-resharper_arrange_object_creation_when_type_evident_highlighting = error
-resharper_arrange_object_creation_when_type_not_evident_highlighting = error
-resharper_arrange_redundant_parentheses_highlighting = error
-resharper_arrange_static_member_qualifier_highlighting = error
-resharper_arrange_this_qualifier_highlighting = error
-resharper_arrange_type_member_modifiers_highlighting = none
-resharper_built_in_type_reference_style_for_member_access_highlighting = hint
-resharper_built_in_type_reference_style_highlighting = hint
-resharper_check_namespace_highlighting = none
-resharper_convert_to_using_declaration_highlighting = error
-resharper_css_not_resolved_highlighting = warning
-resharper_field_can_be_made_read_only_local_highlighting = none
-resharper_merge_into_logical_pattern_highlighting = warning
-resharper_merge_into_pattern_highlighting = error
-resharper_method_has_async_overload_highlighting = warning
-# because stop rider giving errors before source generators have run
-resharper_partial_type_with_single_part_highlighting = warning
-resharper_redundant_base_qualifier_highlighting = warning
-resharper_redundant_cast_highlighting = error
-resharper_redundant_empty_object_creation_argument_list_highlighting = error
-resharper_redundant_empty_object_or_collection_initializer_highlighting = error
-resharper_redundant_name_qualifier_highlighting = error
-resharper_redundant_suppress_nullable_warning_expression_highlighting = error
-resharper_redundant_using_directive_highlighting = error
-resharper_redundant_verbatim_string_prefix_highlighting = error
-resharper_redundant_lambda_signature_parentheses_highlighting = error
-resharper_replace_substring_with_range_indexer_highlighting = warning
-resharper_suggest_var_or_type_built_in_types_highlighting = error
-resharper_suggest_var_or_type_elsewhere_highlighting = error
-resharper_suggest_var_or_type_simple_types_highlighting = error
-resharper_unnecessary_whitespace_highlighting = error
-resharper_use_await_using_highlighting = warning
-resharper_use_deconstruction_highlighting = warning
-
-# Sort using and Import directives with System.* appearing first
-dotnet_sort_system_directives_first = true
-
-# Avoid "this." and "Me." if not necessary
-dotnet_style_qualification_for_field = false:error
-dotnet_style_qualification_for_property = false:error
-dotnet_style_qualification_for_method = false:error
+# this. and Me. preferences
+dotnet_diagnostic.IDE0003.severity = error
+dotnet_diagnostic.IDE0009.severity = error
 dotnet_style_qualification_for_event = false:error
+dotnet_style_qualification_for_field = false:error
+dotnet_style_qualification_for_method = false:error
+dotnet_style_qualification_for_property = false:error
 
-# Use language keywords instead of framework type names for type references
+# Namespace/folder matching
+dotnet_style_namespace_match_folder = false
+
+# Language keywords vs BCL types preferences
+dotnet_diagnostic.IDE0049.severity = error
 dotnet_style_predefined_type_for_locals_parameters_members = true:error
 dotnet_style_predefined_type_for_member_access = true:error
 
-# Suggest more modern language features when available
-dotnet_style_object_initializer = true:error
+# Modifier preferences
+dotnet_diagnostic.IDE0040.severity = warning
+dotnet_style_require_accessibility_modifiers = omit_if_default:warning
+
+# TODO: Change to error
+dotnet_diagnostic.IDE0044.severity = suggestion
+dotnet_style_readonly_field = true:suggestion
+
+# Parentheses preferences
+dotnet_diagnostic.IDE0047.severity = error
+dotnet_diagnostic.IDE0048.severity = error
+dotnet_style_parentheses_in_arithmetic_binary_operators = always_for_clarity:error
+dotnet_style_parentheses_in_other_binary_operators = always_for_clarity:error
+dotnet_style_parentheses_in_other_operators = never_if_unnecessary:error
+dotnet_style_parentheses_in_relational_binary_operators = always_for_clarity:error
+
+# Expression-level preferences
+dotnet_diagnostic.IDE0017.severity = warning
+dotnet_style_object_initializer = true:warning
+
+dotnet_diagnostic.IDE0028.severity = error
 dotnet_style_collection_initializer = true:error
-dotnet_style_coalesce_expression = false:error
-dotnet_style_null_propagation = true:error
+
+dotnet_diagnostic.IDE0033.severity = error
 dotnet_style_explicit_tuple_names = true:error
 
-# Use collection expression syntax
-resharper_use_collection_expression_highlighting = error
+dotnet_diagnostic.IDE0037.severity = error
+dotnet_style_prefer_inferred_tuple_names = true:error
+dotnet_style_prefer_inferred_anonymous_type_member_names = true:error
 
-# Prefer "var" everywhere
-csharp_style_var_for_built_in_types = true:error
+dotnet_diagnostic.IDE0032.severity = error
+dotnet_style_prefer_auto_properties = true:error
+
+dotnet_diagnostic.IDE0054.severity = error
+dotnet_diagnostic.IDE0074.severity = error
+dotnet_style_prefer_compound_assignment = true:error
+
+dotnet_diagnostic.IDE0071.severity = error
+dotnet_style_prefer_simplified_interpolation = true:error
+
+dotnet_diagnostic.IDE0075.severity = error
+dotnet_style_prefer_simplified_boolean_expressions = true:error
+
+dotnet_diagnostic.IDE0010.severity = error
+dotnet_diagnostic.IDE0072.severity = error
+
+dotnet_diagnostic.IDE0082.severity = error
+
+dotnet_diagnostic.IDE0029.severity = error
+dotnet_diagnostic.IDE0030.severity = error
+dotnet_style_coalesce_expression = true:error
+# IDE0270: Use coalesce expression when throwing exceptions
+dotnet_diagnostic.IDE0270.severity = suggestion
+
+dotnet_diagnostic.IDE0031.severity = error
+dotnet_style_null_propagation = true:error
+
+dotnet_diagnostic.IDE0041.severity = error
+dotnet_style_prefer_is_null_check_over_reference_equality_method = true:error
+
+dotnet_diagnostic.IDE0045.severity = silent
+dotnet_style_prefer_conditional_expression_over_assignment = true:silent
+
+dotnet_diagnostic.IDE0046.severity = silent
+dotnet_style_prefer_conditional_expression_over_return = true:silent
+
+# Undocumented: https://github.com/MicrosoftDocs/visualstudio-docs/issues/3641
+dotnet_style_operator_placement_when_wrapping = beginning_of_line
+
+
+#### C# Coding Conventions ####
+
+# var preferences
+dotnet_diagnostic.IDE0007.severity = error
+csharp_style_var_elsewhere = false:silent
+csharp_style_var_for_built_in_types = false:silent
 csharp_style_var_when_type_is_apparent = true:error
-csharp_style_var_elsewhere = true:error
 
-# Prefer method-like constructs to have a block body
-csharp_style_expression_bodied_methods = true:error
-csharp_style_expression_bodied_local_functions = true:error
-csharp_style_expression_bodied_constructors = true:error
-csharp_style_expression_bodied_operators = true:error
-resharper_place_expr_method_on_single_line = false
+# Expression-bodied members
+# TODO: Change this entire category to error
+dotnet_diagnostic.IDE0027.severity = suggestion
+csharp_style_expression_bodied_accessors = true:suggestion
 
-# Prefer property-like constructs to have an expression-body
+dotnet_diagnostic.IDE0021.severity = suggestion
+csharp_style_expression_bodied_constructors = true:suggestion
+
+dotnet_diagnostic.IDE0026.severity = suggestion
+csharp_style_expression_bodied_indexers = true:suggestion
+
+dotnet_diagnostic.IDE0053.severity = suggestion
+csharp_style_expression_bodied_lambdas = true:suggestion
+
+dotnet_diagnostic.IDE0061.severity = suggestion
+csharp_style_expression_bodied_local_functions = true:suggestion
+
+dotnet_diagnostic.IDE0022.severity = suggestion
+csharp_style_expression_bodied_methods = true:suggestion
+
+dotnet_diagnostic.IDE0023.severity = suggestion
+dotnet_diagnostic.IDE0024.severity = suggestion
+csharp_style_expression_bodied_operators = true:suggestion
+
+dotnet_diagnostic.IDE0025.severity = error
 csharp_style_expression_bodied_properties = true:error
-csharp_style_expression_bodied_indexers = true:error
-csharp_style_expression_bodied_accessors = true:error
 
-# Suggest more modern language features when available
-csharp_style_pattern_matching_over_is_with_cast_check = true:error
+# Pattern matching preferences
+dotnet_diagnostic.IDE0019.severity = error
 csharp_style_pattern_matching_over_as_with_null_check = true:error
-csharp_style_inlined_variable_declaration = true:suggestion
-csharp_style_throw_expression = true:suggestion
-csharp_style_conditional_delegate_call = true:suggestion
 
-# Newline settings
-#csharp_new_line_before_open_brace = all:error
-resharper_max_array_initializer_elements_on_line = 1
-csharp_new_line_before_else = true
+dotnet_diagnostic.IDE0020.severity = error
+dotnet_diagnostic.IDE0038.severity = error
+csharp_style_pattern_matching_over_is_with_cast_check = true:error
+
+dotnet_diagnostic.IDE0083.severity = error
+csharp_style_prefer_not_pattern = true:error
+
+dotnet_diagnostic.IDE0078.severity = error
+csharp_style_prefer_pattern_matching = true:error
+
+dotnet_diagnostic.IDE0066.severity = error
+csharp_style_prefer_switch_expression = true:error
+
+# Null-checking preferences
+dotnet_diagnostic.IDE1005.severity = error
+csharp_style_conditional_delegate_call = true:error
+
+# Modifier preferences
+# TODO: Change to error when we can use C# 8
+dotnet_diagnostic.IDE0062.severity = suggestion
+csharp_prefer_static_local_function = true:suggestion
+
+dotnet_diagnostic.IDE0036.severity = error
+csharp_preferred_modifier_order = public,private,protected,internal,static,extern,new,virtual,abstract,sealed,override,readonly,unsafe,volatile,async:error
+
+# Code-block preferences
+dotnet_diagnostic.IDE0011.severity = error
+csharp_prefer_braces = true:error
+
+dotnet_diagnostic.IDE0063.severity = suggestion
+csharp_prefer_simple_using_statement = true:suggestion
+
+# Expression-level preferences
+dotnet_diagnostic.IDE0034.severity = error
+csharp_prefer_simple_default_expression = true:error
+
+dotnet_diagnostic.IDE0042.severity = suggestion
+csharp_style_deconstructed_variable_declaration = true:suggestion
+
+dotnet_diagnostic.IDE0018.severity = error
+csharp_style_inlined_variable_declaration = true:error
+
+dotnet_diagnostic.IDE0039.severity = suggestion
+csharp_style_pattern_local_over_anonymous_function = true:suggestion
+
+dotnet_diagnostic.IDE0056.severity = suggestion
+csharp_style_prefer_index_operator = true:suggestion
+
+dotnet_diagnostic.IDE0057.severity = suggestion
+csharp_style_prefer_range_operator = true:suggestion
+
+dotnet_diagnostic.IDE0016.severity = error
+csharp_style_throw_expression = true:error
+
+# 'using' directive preferences
+dotnet_diagnostic.IDE0065.severity = error
+csharp_using_directive_placement = inside_namespace:error
+
+# File header preferences
+dotnet_diagnostic.IDE0073.severity = error
+file_header_template = unset
+
+
+#### Unnecessary Code Rules ####
+
+dotnet_diagnostic.IDE0001.severity = error
+dotnet_diagnostic.IDE0002.severity = error
+dotnet_diagnostic.IDE0004.severity = error
+dotnet_diagnostic.IDE0005.severity = warning
+dotnet_diagnostic.IDE0035.severity = error
+dotnet_diagnostic.IDE0051.severity = warning
+dotnet_diagnostic.IDE0052.severity = warning
+
+# TODO: Change to error
+dotnet_diagnostic.IDE0058.severity = suggestion
+csharp_style_unused_value_expression_statement_preference = discard_variable
+
+dotnet_diagnostic.IDE0059.severity = warning
+csharp_style_unused_value_assignment_preference = discard_variable
+
+dotnet_diagnostic.IDE0060.severity = warning
+dotnet_code_quality_unused_parameters = non_public
+
+dotnet_diagnostic.IDE0079.severity = error # Diagnostic does not fail build
+dotnet_remove_unnecessary_suppression_exclusions = none
+
+dotnet_diagnostic.IDE0080.severity = error
+# Change IDE0100 to suggestion until 8.0.300 SDK works in VS and we can decide how to fix the errors
+dotnet_diagnostic.IDE0100.severity = suggestion
+dotnet_diagnostic.IDE0110.severity = error
+
+
+#### Formatting Rules ####
+
+dotnet_diagnostic.IDE0055.severity = warning
+
+# New line preferences
 csharp_new_line_before_catch = true
+csharp_new_line_before_else = true
 csharp_new_line_before_finally = true
-csharp_new_line_before_members_in_object_initializers = true
 csharp_new_line_before_members_in_anonymous_types = true
-resharper_wrap_before_first_type_parameter_constraint = true
-resharper_wrap_extends_list_style = chop_always
-resharper_wrap_after_dot_in_method_calls = false
-resharper_wrap_before_binary_pattern_op = false
-resharper_wrap_object_and_collection_initializer_style = chop_always
-resharper_place_simple_initializer_on_single_line = false
+csharp_new_line_before_members_in_object_initializers = true
+csharp_new_line_before_open_brace = all
+csharp_new_line_between_query_expression_clauses = true
 
-# space
-resharper_space_around_lambda_arrow = true
+# Indentation preferences
+csharp_indent_block_contents = true
+csharp_indent_braces = false
+csharp_indent_case_contents = true
+csharp_indent_case_contents_when_block = true
+csharp_indent_labels = one_less_than_current
+csharp_indent_switch_labels = true
 
-dotnet_style_require_accessibility_modifiers = never:error
-resharper_place_type_constraints_on_same_line = false
-resharper_blank_lines_inside_namespace = 0
-resharper_blank_lines_after_file_scoped_namespace_directive = 1
-resharper_blank_lines_inside_type = 0
+# Space preferences
+csharp_space_after_cast = false
+csharp_space_after_colon_in_inheritance_clause = true
+csharp_space_after_comma = true
+csharp_space_after_dot = false
+csharp_space_after_keywords_in_control_flow_statements = true
+csharp_space_after_semicolon_in_for_statement = true
+csharp_space_around_binary_operators = before_and_after
+csharp_space_around_declaration_statements = false
+csharp_space_before_colon_in_inheritance_clause = true
+csharp_space_before_comma = false
+csharp_space_before_dot = false
+csharp_space_before_open_square_brackets = false
+csharp_space_before_semicolon_in_for_statement = false
+csharp_space_between_empty_square_brackets = false
+csharp_space_between_method_call_empty_parameter_list_parentheses = false
+csharp_space_between_method_call_name_and_opening_parenthesis = false
+csharp_space_between_method_call_parameter_list_parentheses = false
+csharp_space_between_method_declaration_empty_parameter_list_parentheses = false
+csharp_space_between_method_declaration_name_and_open_parenthesis = false
+csharp_space_between_method_declaration_parameter_list_parentheses = false
+csharp_space_between_parentheses = false
+csharp_space_between_square_brackets = false
 
-insert_final_newline = false
-resharper_place_attribute_on_same_line = false
-resharper_space_around_lambda_arrow = true
-resharper_place_constructor_initializer_on_same_line = false
+# Wrapping preferences
+csharp_preserve_single_line_blocks = true
+csharp_preserve_single_line_statements = false
 
-#braces https://www.jetbrains.com/help/resharper/EditorConfig_CSHARP_CSharpCodeStylePageImplSchema.html#Braces
-resharper_braces_for_ifelse = required
-resharper_braces_for_foreach = required
-resharper_braces_for_while = required
-resharper_braces_for_dowhile = required
-resharper_braces_for_lock = required
-resharper_braces_for_fixed = required
-resharper_braces_for_for = required
+# 'using' directive preferences
+dotnet_sort_system_directives_first = true
+dotnet_separate_import_directive_groups = false
 
-resharper_return_value_of_pure_method_is_not_used_highlighting = error
 
-resharper_all_underscore_local_parameter_name_highlighting = none
+#### Naming styles ####
 
-resharper_misleading_body_like_statement_highlighting = error
+dotnet_diagnostic.IDE1006.severity = error
 
-resharper_redundant_record_class_keyword_highlighting = error
+# Naming rules
+dotnet_naming_rule.interface_should_be_begins_with_i.severity = error
+dotnet_naming_rule.interface_should_be_begins_with_i.symbols = interface
+dotnet_naming_rule.interface_should_be_begins_with_i.style = begins_with_i
 
-resharper_redundant_extends_list_entry_highlighting = error
+dotnet_naming_rule.types_should_be_pascal_case.severity = error
+dotnet_naming_rule.types_should_be_pascal_case.symbols = types
+dotnet_naming_rule.types_should_be_pascal_case.style = pascal_case
 
-resharper_redundant_type_arguments_inside_nameof_highlighting = error
+dotnet_naming_rule.non_field_members_should_be_pascal_case.severity = error
+dotnet_naming_rule.non_field_members_should_be_pascal_case.symbols = non_field_members
+dotnet_naming_rule.non_field_members_should_be_pascal_case.style = pascal_case
 
-# Xml files
-[*.{xml,config,nuspec,resx,vsixmanifest,csproj,targets,props,fsproj}]
-indent_size = 2
-# https://www.jetbrains.com/help/resharper/EditorConfig_XML_XmlCodeStylePageSchema.html#resharper_xml_blank_line_after_pi
-resharper_blank_line_after_pi = false
-resharper_space_before_self_closing = true
-ij_xml_space_inside_empty_tag = true
+dotnet_naming_rule.fields.style = camel_case
+dotnet_naming_rule.fields.symbols = fields
+dotnet_naming_rule.fields.severity = none
 
-[*.json]
-indent_size = 2
+dotnet_naming_rule.local_constants.severity = none
+dotnet_naming_rule.local_constants.symbols = local_constants
+dotnet_naming_rule.local_constants.style = camel_case
 
-# Verify settings
-[*.{received,verified}.{txt,xml,json,md,sql,csv,html,htm,md}]
-charset = utf-8-bom
-end_of_line = lf
-indent_size = unset
-indent_style = unset
-insert_final_newline = false
-tab_width = unset
-trim_trailing_whitespace = false
+dotnet_naming_rule.local_variables.severity = suggestion
+dotnet_naming_rule.local_variables.symbols = local_variables
+dotnet_naming_rule.local_variables.style = camel_case
+
+# Symbol specifications
+dotnet_naming_symbols.interface.applicable_kinds = interface
+dotnet_naming_symbols.interface.applicable_accessibilities = public, internal, private, protected, protected_internal, private_protected
+dotnet_naming_symbols.interface.required_modifiers =
+
+dotnet_naming_symbols.types.applicable_kinds = class, struct, interface, enum
+dotnet_naming_symbols.types.applicable_accessibilities = public, internal, private, protected, protected_internal, private_protected
+dotnet_naming_symbols.types.required_modifiers =
+
+dotnet_naming_symbols.non_field_members.applicable_kinds = property, event, method
+dotnet_naming_symbols.non_field_members.applicable_accessibilities = public, internal, private, protected, protected_internal, private_protected
+dotnet_naming_symbols.non_field_members.required_modifiers =
+
+dotnet_naming_symbols.fields.applicable_kinds = field
+dotnet_naming_symbols.fields.applicable_accessibilities = public, internal, private, protected, protected_internal, private_protected
+dotnet_naming_symbols.fields.required_modifiers =
+
+dotnet_naming_symbols.local_constants.applicable_kinds = local
+dotnet_naming_symbols.local_constants.required_modifiers = const
+
+dotnet_naming_symbols.local_variables.applicable_kinds = local
+dotnet_naming_symbols.local_variables.required_modifiers =
+
+# Naming styles
+dotnet_naming_style.pascal_case.required_prefix =
+dotnet_naming_style.pascal_case.required_suffix =
+dotnet_naming_style.pascal_case.word_separator =
+dotnet_naming_style.pascal_case.capitalization = pascal_case
+
+dotnet_naming_style.begins_with_i.required_prefix = I
+dotnet_naming_style.begins_with_i.required_suffix =
+dotnet_naming_style.begins_with_i.word_separator =
+dotnet_naming_style.begins_with_i.capitalization = pascal_case
+
+dotnet_naming_style.camel_case.required_prefix =
+dotnet_naming_style.camel_case.required_suffix =
+dotnet_naming_style.camel_case.word_separator =
+dotnet_naming_style.camel_case.capitalization = camel_case
+
+# Silence Rider diagnostics that sometimes conflict with Roslyn analyzers
+resharper_arrange_redundant_parentheses_highlighting = none
+
