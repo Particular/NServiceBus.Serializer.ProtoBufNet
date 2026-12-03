@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/Tests/">
+    <Project Path="NServiceBus.ProtoBuf.AcceptanceTests/NServiceBus.ProtoBuf.AcceptanceTests.csproj" />
+    <Project Path="NServiceBus.ProtoBuf.Tests/NServiceBus.ProtoBuf.Tests.csproj" />
+  </Folder>
+  <Project Path="NServiceBus.ProtoBuf/NServiceBus.ProtoBuf.csproj" />
+</Solution>
