@@ -5,7 +5,7 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="NServiceBus" Version="9.2.7" />
-    <PackageReference Include="protobuf-net" Version="3.2.56" />
+    <PackageReference Include="protobuf-net" Version="3.4.51" />
     <PackageReference Include="xunit" Version="2.9.3" />
     <PackageReference Include="XunitContext" Version="3.3.2" />
     <PackageReference Include="Verify.Xunit" Version="30.7.3" />
