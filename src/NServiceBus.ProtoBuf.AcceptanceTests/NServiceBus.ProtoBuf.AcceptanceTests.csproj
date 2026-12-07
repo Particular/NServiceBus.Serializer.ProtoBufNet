@@ -19,4 +19,9 @@
     <PackageReference Include="NUnit3TestAdapter" Version="6.4.0" />
   </ItemGroup>
 
+  <ItemGroup Label="CloudEvents compatibility">
+    <PackageReference Include="Google.Protobuf" Version="3.36.2" />
+    <PackageReference Include="NServiceBus.Envelope.CloudEvents" Version="1.0.2" />
+  </ItemGroup>
+
 </Project>
