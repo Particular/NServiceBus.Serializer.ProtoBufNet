@@ -1,7 +1,7 @@
 # Contracts opt in to Google protobuf dates and times; the serializer keeps protobuf-net's default
 
 **Date:** 2026-12-07
-**Pull request:** TBD
+**Pull request:** [#10](https://github.com/Particular/NServiceBus.ProtoBufNet/pull/10)
 **Related:**
 
 - [protobuf-net compatibility levels](https://protobuf-net.github.io/protobuf-net/compatibilitylevel.html)
@@ -56,9 +56,10 @@ The decision had to meet these constraints:
 - Contracts exchanged only between NServiceBus endpoints are unaffected by an upgrade. Messages in flight keep
   their format.
 - A contract shared with another platform reads dates wrong until someone sets the level, and it can do so
-  without an error. Mitigation: the README section, and the CloudEvents acceptance tests use a `Level300`
-  contract as the example. Accepted: the serializer cannot detect the mismatch, so documentation is the only
-  safeguard.
+  without an error. Mitigation: the README section, and the unit tests in `MessageSerializerTests`, which show a
+  `Level300` contract reading a `google.protobuf.Timestamp` written by Google.Protobuf and a contract at the
+  default level failing to read it. Accepted: the serializer cannot detect the mismatch, so documentation is the
+  only safeguard.
 - Changing the level of an existing contract changes its wire format, with the failures in the table above for
   messages written before the change. Mitigation: the README tells users to drain those messages first, or to
   introduce the new level on a new message type.
@@ -73,11 +74,17 @@ whenever a user reports wrong dates from another platform.
 
 ### Set `Level300` as the default in the serializer
 
-The option most likely to return. The serializer would set `DefaultCompatibilityLevel` on the model. Rejected:
-it changes the wire format of every existing contract in a minor upgrade. Messages written before the upgrade, and
-messages from endpoints still on 4.x, fail to deserialize or are read as a different date without an error.
-Setting it on `RuntimeTypeModel.Default` would also change the format for other protobuf-net code in the
-application.
+The option most likely to return. protobuf-net does not allow changing the level of `RuntimeTypeModel.Default`:
+setting `DefaultCompatibilityLevel` on it throws `InvalidOperationException`. The serializer would have to create
+and own a separate model with `DefaultCompatibilityLevel` set, instead of using `RuntimeTypeModel.Default`. That
+model would not see configuration that the application applies to `RuntimeTypeModel.Default`, such as types added at
+runtime or surrogates, so NServiceBus messages would serialize differently from the same types used elsewhere in the
+application. A model passed with `RuntimeTypeModel(...)` belongs to the user, and the serializer would have to change
+its level or leave it unchanged.
+
+Rejected: it also changes the wire format of every existing contract in a minor upgrade. Messages written before the
+upgrade, and messages from endpoints still on 4.x, fail to deserialize or are read as a different date without an
+error.
 
 ### Make the default configurable in the serializer
 
