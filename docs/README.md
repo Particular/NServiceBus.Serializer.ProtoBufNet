@@ -20,6 +20,11 @@ NServiceBus.ProtoBuf serializes NServiceBus messages with Protocol Buffers, usin
 
 This repository tracks no design pages yet. When one is added, it will be linked here as the source that explains why the repository is designed the way it is.
 
+## Upstream contracts
+
+- [NServiceBus: Enclosed message types](https://github.com/Particular/NServiceBus/blob/master/docs/enclosed-message-types.md) - how core resolves the `NServiceBus.EnclosedMessageTypes` header to the message types passed to `Deserialize`, which the serializer requires because protobuf payloads carry no type information
+- [NServiceBus: for downstream components](https://github.com/Particular/NServiceBus/blob/master/docs/README.md#for-downstream-components) - every contract NServiceBus documents for transports, persisters, and serializers
+
 ## Decisions and rationale
 
 - [Architecture and design decisions](decisions/)
