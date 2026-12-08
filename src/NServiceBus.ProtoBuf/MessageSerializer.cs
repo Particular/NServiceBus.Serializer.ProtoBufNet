@@ -1,51 +1,37 @@
-using System.IO;
-using NServiceBus.Serialization;
-using ProtoBuf.Meta;
+namespace NServiceBus.ProtoBuf;
 
-class MessageSerializer :
-    IMessageSerializer
+using global::ProtoBuf.Meta;
+using Serialization;
+
+sealed class MessageSerializer(string? contentType, RuntimeTypeModel? runtimeTypeModel) : IMessageSerializer
 {
-    RuntimeTypeModel runtimeTypeModel;
-
-    public MessageSerializer(string? contentType, RuntimeTypeModel? runtimeTypeModel)
-    {
-        if (runtimeTypeModel == null)
-        {
-            this.runtimeTypeModel = RuntimeTypeModel.Default;
-        }
-        else
-        {
-            this.runtimeTypeModel = runtimeTypeModel;
-        }
-
-        if (contentType == null)
-        {
-            ContentType = "protobuf";
-        }
-        else
-        {
-            ContentType = contentType;
-        }
-    }
+    public string ContentType { get; } = contentType ?? DefaultContentType;
 
     public void Serialize(object message, Stream stream)
     {
-        var messageType = message.GetType();
-        if (messageType.Name.EndsWith("__impl"))
+        ArgumentNullException.ThrowIfNull(message);
+        ArgumentNullException.ThrowIfNull(stream);
+
+        // NServiceBus generates proxy types named "<Interface>__impl" for interface-based messages
+        if (message.GetType().Name.EndsWith("__impl", StringComparison.Ordinal))
         {
-            throw new("Interface based message are not supported. Create a class that implements the desired interface.");
+            throw new InvalidOperationException("Interface based messages are not supported. Create a class that implements the desired interface.");
         }
 
-        runtimeTypeModel.Serialize(stream, message);
+        model.Serialize(stream, message);
     }
 
-    public object[] Deserialize(ReadOnlyMemory<byte> body, IList<Type> messageTypes)
+    public object[] Deserialize(ReadOnlyMemory<byte> body, IList<Type>? messageTypes = null)
     {
-        var messageType = messageTypes.First();
-        using var stream = new MemoryStream(body.ToArray(), writable: false);
-        var message = runtimeTypeModel.Deserialize(stream, null, messageType);
-        return new[] { message };
+        if (messageTypes is null || messageTypes.Count == 0)
+        {
+            throw new InvalidOperationException($"The ProtoBuf serializer requires the message type to be known. Ensure the '{Headers.EnclosedMessageTypes}' header contains a type that can be resolved.");
+        }
+
+        return [model.Deserialize(messageTypes[0], body)];
     }
 
-    public string ContentType { get; }
+    readonly RuntimeTypeModel model = runtimeTypeModel ?? RuntimeTypeModel.Default;
+
+    public const string DefaultContentType = "protobuf";
 }
