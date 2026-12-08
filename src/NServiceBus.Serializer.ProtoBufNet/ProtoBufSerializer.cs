@@ -19,4 +19,9 @@ public class ProtoBufSerializer : SerializationDefinition
 
         return _ => new MessageSerializer(settings.GetContentTypeKey(), settings.GetRuntimeTypeModel());
     }
+
+    /// <summary>
+    /// Protobuf writes a message whose fields all have default values as zero bytes, so an empty body is a valid message.
+    /// </summary>
+    public override bool SupportsZeroLengthMessages => true;
 }

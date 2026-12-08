@@ -68,6 +68,32 @@ public class MessageSerializerTests
     }
 
     [Test]
+    public void Should_write_message_with_default_values_as_zero_bytes()
+    {
+        var serializer = new MessageSerializer(null, null);
+        using var stream = new MemoryStream();
+
+        serializer.Serialize(new OrderCancelled(), stream);
+
+        Assert.That(stream.Length, Is.Zero);
+    }
+
+    [Test]
+    public void Should_read_zero_bytes_as_message_with_default_values()
+    {
+        var serializer = new MessageSerializer(null, null);
+
+        var result = serializer.Deserialize(ReadOnlyMemory<byte>.Empty, [typeof(OrderCancelled)]);
+
+        var message = (OrderCancelled)result.Single();
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(message.OrderId, Is.Null);
+            Assert.That(message.Quantity, Is.Zero);
+        }
+    }
+
+    [Test]
     public void Should_read_google_protobuf_timestamp_into_level300_contract()
     {
         var serializer = new MessageSerializer(null, null);
@@ -131,6 +157,17 @@ public class MessageSerializerTests
 
         Assert.That(result, Has.Length.EqualTo(1));
         return (SampleMessage)result[0];
+    }
+
+    // Protobuf writes no bytes for a null string or a zero int. A DateTime field is always written, even with a default value.
+    [ProtoContract]
+    public class OrderCancelled : IMessage
+    {
+        [ProtoMember(1)]
+        public string? OrderId { get; set; }
+
+        [ProtoMember(2)]
+        public int Quantity { get; set; }
     }
 
     [ProtoContract]

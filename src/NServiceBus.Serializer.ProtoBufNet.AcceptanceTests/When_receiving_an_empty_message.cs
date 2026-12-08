@@ -4,15 +4,14 @@ using AcceptanceTesting;
 using NUnit.Framework;
 using ProtoBuf;
 
-// Protobuf writes nothing for a message without fields, so the body is zero bytes. Core skips deserialization for a
-// zero-length body, before it calls the serializer, so no handler runs. The message is still consumed without an error.
-// This test records that behavior. See https://github.com/Particular/NServiceBus/issues/7401.
+// Protobuf writes a message whose fields all have default values as zero bytes. The serializer tells Core it supports
+// zero-length messages, so Core passes the empty body to it instead of skipping the message.
+// See https://github.com/Particular/NServiceBus/issues/7401.
 public class When_receiving_an_empty_message
 {
     [Test]
-    public async Task Should_not_invoke_the_handler()
+    public async Task Should_invoke_the_handler()
     {
-        // Wait for the receive pipeline to complete, because the handler never runs.
         var context = await Scenario.Define<Context>()
             .WithEndpoint<Endpoint>(endpoint => endpoint.When(session => session.SendLocal(new EmptyMessage())))
             .Done(c => c.ReceivePipelineCompleted)
@@ -21,7 +20,7 @@ public class When_receiving_an_empty_message
         using (Assert.EnterMultipleScope())
         {
             Assert.That(context.BodyLength, Is.Zero, "protobuf writes a message without fields as zero bytes");
-            Assert.That(context.Handled, Is.False, "Core skips deserialization for a zero-length body");
+            Assert.That(context.Handled, Is.True, "the serializer supports zero-length messages");
         }
     }
 
