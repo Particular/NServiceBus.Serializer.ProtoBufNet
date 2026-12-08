@@ -65,7 +65,13 @@ The decision had to meet these constraints:
   introduce the new level on a new message type.
 - `RuntimeTypeModel.IncludeDateTimeKind` applies only to `bcl.DateTime`. `Timestamp` has no time zone, so values
   read at `Level240` or higher have `DateTimeKind.Utc`. Documented in the README.
-- Follow-up: reconsider the default in a major version, with a migration path for messages in flight.
+- At `Level240` or higher, protobuf-net writes a `DateTime` with `DateTimeKind.Local` without converting it to
+  UTC. Measured with protobuf-net 3.4.51 in `Europe/Stockholm`, 12:00+01:00 is read as 12:00 UTC, one hour off,
+  without an error. Mitigation: the README tells users to send UTC values. Accepted: the serializer does not
+  inspect or convert message properties.
+- Follow-up: reconsider the default in a major version. A major version allows the change in wire format, with a
+  migration path for messages in flight. It does not remove the need for the serializer to own a separate model,
+  because the level of `RuntimeTypeModel.Default` cannot be changed; see the first alternative below.
 
 ## Alternative approaches
 

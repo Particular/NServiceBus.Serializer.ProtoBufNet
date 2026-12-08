@@ -7,7 +7,7 @@ NServiceBus.ProtoBuf serializes NServiceBus messages with Protocol Buffers, usin
 - `src/NServiceBus.ProtoBuf/` - the serializer
 - `src/NServiceBus.ProtoBuf.Tests/` - unit tests and public API approvals
 - `src/NServiceBus.ProtoBuf.AcceptanceTests/` - end-to-end tests that run an endpoint with the serializer
-- `.github/workflows/` - CI pipelines (build and test, code analysis, release, dependency updates)
+- `.github/workflows/` - CI pipelines
 
 ## Start here
 
@@ -18,7 +18,7 @@ NServiceBus.ProtoBuf serializes NServiceBus messages with Protocol Buffers, usin
 
 ## Architecture and design
 
-This repository tracks no design pages yet. When one is added, it will be linked here as the source that explains why the repository is designed the way it is.
+- [Dates and times](../README.md#dates-and-times) - why `DateTime` and `TimeSpan` values need a protobuf-net compatibility level to be exchanged with systems that do not use protobuf-net
 
 ## Upstream contracts
 
