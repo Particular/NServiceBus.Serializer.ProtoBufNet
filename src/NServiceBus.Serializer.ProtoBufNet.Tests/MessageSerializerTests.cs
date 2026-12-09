@@ -3,6 +3,7 @@ namespace NServiceBus.Serializer.ProtoBufNet.Tests;
 using NUnit.Framework;
 using ProtoBuf;
 using ProtoBuf.Meta;
+using Serialization;
 
 [TestFixture]
 public class MessageSerializerTests
@@ -65,6 +66,15 @@ public class MessageSerializerTests
             Assert.Throws<InvalidOperationException>(() => serializer.Deserialize(ReadOnlyMemory<byte>.Empty));
             Assert.Throws<InvalidOperationException>(() => serializer.Deserialize(ReadOnlyMemory<byte>.Empty, []));
         }
+    }
+
+    [Test]
+    public void Should_support_zero_length_messages()
+    {
+        // Core reads the flag through the interface, so a member that doesn't implement it would leave the default false.
+        IMessageSerializer serializer = new MessageSerializer(null, null);
+
+        Assert.That(serializer.SupportsZeroLengthMessages, Is.True);
     }
 
     [Test]

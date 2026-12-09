@@ -7,6 +7,9 @@ sealed class MessageSerializer(string? contentType, RuntimeTypeModel? runtimeTyp
 {
     public string ContentType { get; } = contentType ?? DefaultContentType;
 
+    // Protobuf writes a message whose fields all have default values as zero bytes, so an empty body is a valid message.
+    public bool SupportsZeroLengthMessages => true;
+
     public void Serialize(object message, Stream stream)
     {
         ArgumentNullException.ThrowIfNull(message);

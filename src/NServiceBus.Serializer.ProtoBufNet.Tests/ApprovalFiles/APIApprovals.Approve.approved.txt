@@ -9,7 +9,6 @@ namespace NServiceBus
     public class ProtoBufSerializer : NServiceBus.Serialization.SerializationDefinition
     {
         public ProtoBufSerializer() { }
-        public override bool SupportsZeroLengthMessages { get; }
         public override System.Func<NServiceBus.MessageInterfaces.IMessageMapper, NServiceBus.Serialization.IMessageSerializer> Configure(NServiceBus.Settings.IReadOnlySettings settings) { }
     }
 }
