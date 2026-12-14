@@ -1,6 +1,6 @@
-# NServiceBus.ProtoBuf
+# NServiceBus.Serializer.ProtoBufNet
 
-NServiceBus.ProtoBuf serializes NServiceBus messages with [Protocol Buffers](https://protobuf.dev/), using [protobuf-net](https://github.com/protobuf-net/protobuf-net). It is part of the [Particular Service Platform](https://particular.net/service-platform), which includes [NServiceBus](https://particular.net/nservicebus) and [tools for building, monitoring, and debugging distributed systems](https://docs.particular.net/platform/).
+NServiceBus.Serializer.ProtoBufNet serializes NServiceBus messages with [Protocol Buffers](https://protobuf.dev/), using [protobuf-net](https://github.com/protobuf-net/protobuf-net). It is part of the [Particular Service Platform](https://particular.net/service-platform), which includes [NServiceBus](https://particular.net/nservicebus) and [tools for building, monitoring, and debugging distributed systems](https://docs.particular.net/platform/).
 
 ## Usage
 

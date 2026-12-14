@@ -1,8 +1,8 @@
-namespace NServiceBus.ProtoBuf.Tests;
+namespace NServiceBus.Serializer.ProtoBufNet.Tests;
 
 using Configuration.AdvancedExtensibility;
-using global::ProtoBuf.Meta;
 using NUnit.Framework;
+using ProtoBuf.Meta;
 
 [TestFixture]
 public class ProtoBufConfigurationExtensionsTests

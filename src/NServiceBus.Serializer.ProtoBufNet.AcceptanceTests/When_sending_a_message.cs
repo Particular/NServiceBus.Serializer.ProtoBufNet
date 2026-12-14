@@ -1,8 +1,8 @@
-namespace NServiceBus.ProtoBuf.AcceptanceTests;
+namespace NServiceBus.Serializer.ProtoBufNet.AcceptanceTests;
 
 using AcceptanceTesting;
-using global::ProtoBuf;
 using NUnit.Framework;
+using ProtoBuf;
 
 public class When_sending_a_message
 {

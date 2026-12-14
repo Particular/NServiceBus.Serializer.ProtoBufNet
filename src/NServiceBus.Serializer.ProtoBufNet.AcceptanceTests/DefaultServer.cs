@@ -1,4 +1,4 @@
-namespace NServiceBus.ProtoBuf.AcceptanceTests;
+namespace NServiceBus.Serializer.ProtoBufNet.AcceptanceTests;
 
 using AcceptanceTesting.Customization;
 using AcceptanceTesting.Support;

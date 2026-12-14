@@ -1,7 +1,7 @@
-namespace NServiceBus.ProtoBuf;
+namespace NServiceBus;
 
 using Configuration.AdvancedExtensibility;
-using global::ProtoBuf.Meta;
+using ProtoBuf.Meta;
 using Serialization;
 using Settings;
 
@@ -48,5 +48,5 @@ public static class ProtoBufConfigurationExtensions
     internal static string? GetContentTypeKey(this IReadOnlySettings settings) =>
         settings.GetOrDefault<string>(ContentTypeKeySettingsKey);
 
-    const string ContentTypeKeySettingsKey = "NServiceBus.ProtoBuf.ContentTypeKey";
+    const string ContentTypeKeySettingsKey = "NServiceBus.Serializer.ProtoBufNet.ContentTypeKey";
 }

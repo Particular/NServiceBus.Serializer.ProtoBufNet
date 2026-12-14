@@ -1,8 +1,8 @@
-namespace NServiceBus.ProtoBuf.AcceptanceTests;
+namespace NServiceBus.Serializer.ProtoBufNet.AcceptanceTests;
 
 using AcceptanceTesting;
-using global::ProtoBuf;
 using NUnit.Framework;
+using ProtoBuf;
 
 // Protobuf writes nothing for a message without fields, so the body is zero bytes. Core skips deserialization for a
 // zero-length body, before it calls the serializer, so no handler runs. The message is still consumed without an error.

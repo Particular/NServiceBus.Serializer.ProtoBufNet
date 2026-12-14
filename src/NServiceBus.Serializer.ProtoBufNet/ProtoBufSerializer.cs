@@ -1,7 +1,8 @@
-namespace NServiceBus.ProtoBuf;
+namespace NServiceBus;
 
 using MessageInterfaces;
 using Serialization;
+using Serializer.ProtoBufNet;
 using Settings;
 
 /// <summary>

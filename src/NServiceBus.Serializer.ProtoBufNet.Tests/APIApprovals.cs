@@ -1,4 +1,4 @@
-namespace NServiceBus.ProtoBuf.Tests;
+namespace NServiceBus.Serializer.ProtoBufNet.Tests;
 
 using NUnit.Framework;
 using Particular.Approvals;

@@ -1,7 +1,7 @@
 # Contracts opt in to Google protobuf dates and times; the serializer keeps protobuf-net's default
 
 **Date:** 2026-12-07
-**Pull request:** [#10](https://github.com/Particular/NServiceBus.ProtoBufNet/pull/10)
+**Pull request:** [#10](https://github.com/Particular/NServiceBus.Serializer.ProtoBufNet/pull/10)
 **Related:**
 
 - [protobuf-net compatibility levels](https://protobuf-net.github.io/protobuf-net/compatibilitylevel.html)
@@ -33,8 +33,9 @@ write `Timestamp`, so a contract at protobuf-net's default level reads their dat
 
 The decision had to meet these constraints:
 
-- Messages already written with the default level must still deserialize after an upgrade of the package. They
-  sit in queues, in delayed delivery, and in the error queue, and endpoints still on version 4.x keep sending them.
+- Messages written by the community `NServiceBus.ProtoBuf` package, which uses the default level, must still
+  deserialize after an endpoint migrates to this package. They sit in queues, in delayed delivery, and in the error
+  queue, and endpoints that have not migrated keep sending them.
 - The serializer uses `RuntimeTypeModel.Default` unless the user passes a model with `RuntimeTypeModel(...)`.
   `RuntimeTypeModel.Default` is process-wide and shared with any other protobuf-net code in the application.
 - The format of a field is fixed by its contract. The serializer cannot tell from the bytes which format a sender
@@ -53,8 +54,8 @@ The decision had to meet these constraints:
 
 ## Consequences
 
-- Contracts exchanged only between NServiceBus endpoints are unaffected by an upgrade. Messages in flight keep
-  their format.
+- Contracts exchanged only between NServiceBus endpoints are unaffected by a migration from the community package.
+  Messages in flight keep their format.
 - A contract shared with another platform reads dates wrong until someone sets the level, and it can do so
   without an error. Mitigation: the README section, and the unit tests in `MessageSerializerTests`, which show a
   `Level300` contract reading a `google.protobuf.Timestamp` written by Google.Protobuf and a contract at the
@@ -88,9 +89,10 @@ runtime or surrogates, so NServiceBus messages would serialize differently from 
 application. A model passed with `RuntimeTypeModel(...)` belongs to the user, and the serializer would have to change
 its level or leave it unchanged.
 
-Rejected: it also changes the wire format of every existing contract in a minor upgrade. Messages written before the
-upgrade, and messages from endpoints still on 4.x, fail to deserialize or are read as a different date without an
-error.
+Rejected: it also changes the wire format of every contract that already uses the community package. Messages written
+before the migration, and messages from endpoints that have not migrated, fail to deserialize or are read as a
+different date without an error. The first release of this package could have set a different default without breaking
+its own users, but not without breaking those who migrate.
 
 ### Make the default configurable in the serializer
 

@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/Tests/">
+    <Project Path="NServiceBus.Serializer.ProtoBufNet.AcceptanceTests/NServiceBus.Serializer.ProtoBufNet.AcceptanceTests.csproj" />
+    <Project Path="NServiceBus.Serializer.ProtoBufNet.Tests/NServiceBus.Serializer.ProtoBufNet.Tests.csproj" />
+  </Folder>
+  <Project Path="NServiceBus.Serializer.ProtoBufNet/NServiceBus.Serializer.ProtoBufNet.csproj" />
+</Solution>
