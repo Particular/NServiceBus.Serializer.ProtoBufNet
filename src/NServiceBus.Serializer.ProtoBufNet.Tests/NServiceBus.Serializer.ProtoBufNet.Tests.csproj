@@ -9,7 +9,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\NServiceBus.ProtoBuf\NServiceBus.ProtoBuf.csproj" />
+    <ProjectReference Include="..\NServiceBus.Serializer.ProtoBufNet\NServiceBus.Serializer.ProtoBufNet.csproj" />
   </ItemGroup>
 
   <ItemGroup>

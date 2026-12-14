@@ -1,7 +1,7 @@
 # Contracts opt in to Google protobuf dates and times; the serializer keeps protobuf-net's default
 
 **Date:** 2026-12-07
-**Pull request:** [#10](https://github.com/Particular/NServiceBus.ProtoBufNet/pull/10)
+**Pull request:** [#10](https://github.com/Particular/NServiceBus.Serializer.ProtoBufNet/pull/10)
 **Related:**
 
 - [protobuf-net compatibility levels](https://protobuf-net.github.io/protobuf-net/compatibilitylevel.html)

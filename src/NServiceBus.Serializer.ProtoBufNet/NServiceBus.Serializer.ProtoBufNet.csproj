@@ -18,12 +18,12 @@
   </ItemGroup>
 
   <PropertyGroup>
-    <PackageId>NServiceBus.ProtoBuf</PackageId>
+    <PackageId>NServiceBus.Serializer.ProtoBufNet</PackageId>
     <Description>Protocol Buffers message serialization for NServiceBus using protobuf-net</Description>
   </PropertyGroup>
 
   <ItemGroup>
-    <InternalsVisibleTo Include="NServiceBus.ProtoBuf.Tests" Key="$(NServiceBusTestsKey)" />
+    <InternalsVisibleTo Include="NServiceBus.Serializer.ProtoBufNet.Tests" Key="$(NServiceBusTestsKey)" />
   </ItemGroup>
 
 </Project>

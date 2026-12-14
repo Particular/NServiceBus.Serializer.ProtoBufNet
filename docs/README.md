@@ -2,11 +2,11 @@
 
 ## About this repository
 
-NServiceBus.ProtoBuf serializes NServiceBus messages with Protocol Buffers, using [protobuf-net](https://github.com/protobuf-net/protobuf-net). It produces the NServiceBus.ProtoBuf NuGet package.
+NServiceBus.Serializer.ProtoBufNet serializes NServiceBus messages with Protocol Buffers, using [protobuf-net](https://github.com/protobuf-net/protobuf-net). It produces the NServiceBus.Serializer.ProtoBufNet NuGet package.
 
-- `src/NServiceBus.ProtoBuf/` - the serializer
-- `src/NServiceBus.ProtoBuf.Tests/` - unit tests and public API approvals
-- `src/NServiceBus.ProtoBuf.AcceptanceTests/` - end-to-end tests that run an endpoint with the serializer
+- `src/NServiceBus.Serializer.ProtoBufNet/` - the serializer
+- `src/NServiceBus.Serializer.ProtoBufNet.Tests/` - unit tests and public API approvals
+- `src/NServiceBus.Serializer.ProtoBufNet.AcceptanceTests/` - end-to-end tests that run an endpoint with the serializer
 - `.github/workflows/` - CI pipelines
 
 ## Start here
