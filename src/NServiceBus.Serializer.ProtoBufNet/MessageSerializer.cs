@@ -1,6 +1,6 @@
-namespace NServiceBus.ProtoBuf;
+namespace NServiceBus.Serializer.ProtoBufNet;
 
-using global::ProtoBuf.Meta;
+using ProtoBuf.Meta;
 using Serialization;
 
 sealed class MessageSerializer(string? contentType, RuntimeTypeModel? runtimeTypeModel) : IMessageSerializer

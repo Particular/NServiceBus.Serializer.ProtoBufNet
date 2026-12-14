@@ -1,8 +1,8 @@
-namespace NServiceBus.ProtoBuf.Tests;
+namespace NServiceBus.Serializer.ProtoBufNet.Tests;
 
-using global::ProtoBuf;
-using global::ProtoBuf.Meta;
 using NUnit.Framework;
+using ProtoBuf;
+using ProtoBuf.Meta;
 
 [TestFixture]
 public class MessageSerializerTests
