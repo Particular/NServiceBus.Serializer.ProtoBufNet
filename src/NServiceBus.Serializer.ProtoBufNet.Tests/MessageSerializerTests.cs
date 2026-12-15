@@ -3,7 +3,6 @@ namespace NServiceBus.Serializer.ProtoBufNet.Tests;
 using NUnit.Framework;
 using ProtoBuf;
 using ProtoBuf.Meta;
-using Serialization;
 
 [TestFixture]
 public class MessageSerializerTests
@@ -71,10 +70,16 @@ public class MessageSerializerTests
     [Test]
     public void Should_support_zero_length_messages()
     {
-        // Core reads the flag through the interface, so a member that doesn't implement it would leave the default false.
-        IMessageSerializer serializer = new MessageSerializer(null, null);
+        // Core reads the flag through IMessageSerializer, which declares it from 10.3. The runtime maps only a virtual
+        // member to it, so a non-virtual property compiled against an older Core would leave the default false.
+        var serializer = new MessageSerializer(null, null);
+        var getter = typeof(MessageSerializer).GetProperty(nameof(MessageSerializer.SupportsZeroLengthMessages))!.GetMethod!;
 
-        Assert.That(serializer.SupportsZeroLengthMessages, Is.True);
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(serializer.SupportsZeroLengthMessages, Is.True);
+            Assert.That(getter.IsVirtual, Is.True);
+        }
     }
 
     [Test]
