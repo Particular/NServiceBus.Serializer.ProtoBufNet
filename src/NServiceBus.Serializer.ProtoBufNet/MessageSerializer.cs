@@ -3,12 +3,13 @@ namespace NServiceBus.Serializer.ProtoBufNet;
 using ProtoBuf.Meta;
 using Serialization;
 
-sealed class MessageSerializer(string? contentType, RuntimeTypeModel? runtimeTypeModel) : IMessageSerializer
+class MessageSerializer(string? contentType, RuntimeTypeModel? runtimeTypeModel) : IMessageSerializer
 {
     public string ContentType { get; } = contentType ?? DefaultContentType;
 
     // Protobuf writes a message whose fields all have default values as zero bytes, so an empty body is a valid message.
-    public bool SupportsZeroLengthMessages => true;
+    // Virtual so the runtime maps it to IMessageSerializer.SupportsZeroLengthMessages on Core versions that declare it.
+    public virtual bool SupportsZeroLengthMessages => true;
 
     public void Serialize(object message, Stream stream)
     {
