@@ -111,7 +111,7 @@ public class MessageInheritanceTests
         public string? OrderId { get; set; }
     }
 
-    // protobuf-net's analyzer flags the missing [ProtoInclude]; consumers who do not reference protobuf-net directly do not get the analyzer
+    // Suppressed to test the runtime behavior when the missing [ProtoInclude] is not fixed
 #pragma warning disable PBN0013
     [ProtoContract]
     public class UndeclaredOrderPlaced : UndeclaredOrderEvent
